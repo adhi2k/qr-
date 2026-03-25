@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>QR Code Generator</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+  * {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .container {
+    background: #fff;
+    padding: 30px;
+    border-radius: 15px;
+    width: 350px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    text-align: center;
+  }
+
+  h1 {
+    margin-bottom: 20px;
+    color: #333;
+  }
+
+  input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-size: 15px;
+  }
+
+  .colors {
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 0;
+  }
+
+  .colors label {
+    font-size: 14px;
+  }
+
+  button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 8px;
+    background: #667eea;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background: #5a67d8;
+  }
+
+  #qrcode {
+    margin-top: 20px;
+  }
+
+  .actions button {
+    background: #48bb78;
+  }
+
+  .actions button:hover {
+    background: #38a169;
+  }
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>QR Generator</h1>
+
+  <input type="text" id="text" placeholder="Enter text or URL">
+
+  <div class="colors">
+    <label>QR Color: <input type="color" id="colorDark" value="#000000"></label>
+    <label>BG Color: <input type="color" id="colorLight" value="#ffffff"></label>
+  </div>
+
+  <button onclick="generateQR()">Generate</button>
+
+  <div id="qrcode"></div>
+
+  <div class="actions">
+    <button onclick="downloadQR()">Download</button>
+    <button onclick="clearQR()">Clear</button>
+  </div>
+</div>
+
+<script>
+  let qr;
+
+  function generateQR() {
+    const text = document.getElementById("text").value;
+    const colorDark = document.getElementById("colorDark").value;
+    const colorLight = document.getElementById("colorLight").value;
+
+    if (!text) {
+      alert("Enter text or URL");
+      return;
+    }
+
+    const qrContainer = document.getElementById("qrcode");
+    qrContainer.innerHTML = "";
+
+    qr = new QRCode(qrContainer, {
+      text: text,
+      width: 200,
+      height: 200,
+      colorDark: colorDark,
+      colorLight: colorLight
+    });
+  }
+
+  function downloadQR() {
+    const img = document.querySelector("#qrcode img");
+    if (!img) {
+      alert("Generate QR first!");
+      return;
+    }
+
+    const link = document.createElement("a");
+    link.href = img.src;
+    link.download = "qr-code.png";
+    link.click();
+  }
+
+  function clearQR() {
+    document.getElementById("qrcode").innerHTML = "";
+    document.getElementById("text").value = "";
+  }
+</script>
+
+</body>
+</html>
+```
